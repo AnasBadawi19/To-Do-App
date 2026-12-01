@@ -1,19 +1,21 @@
 <!DOCTYPE html>
-<html>
+<html lang="en" data-theme="dark">
     <head>
-    <title>
-     My To-Do App
-    </title>
-    <link rel="stylesheet" href = "style.css">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>My To-Do App</title>
+    <link rel="stylesheet" href="liquid-glass.css">
+    <link rel="stylesheet" href="style.css">
     <link rel="icon" href="images/favicon.jpg">
-  
     </head>
-      <body id="body">
-      <h1 id="header-1">Welcome To My To Do App!</h1>
-      <p id="p1">Organize Your Daily Plans</p>
-      
-      <a  id="start-btn" href="workspace.html">Start!</a>
-     
+    <body id="body" class="liquid-glass-backdrop">
+      <main class="hero liquid-glass" data-liquid-glass>
+        <h1 id="header-1">Welcome To My To Do App!</h1>
+        <p id="p1">Organize Your Daily Plans</p>
+        <a id="start-btn" class="liquid-glass" data-liquid-glass href="workspace.html">Start!</a>
+      </main>
+
     <script src="script.js"></script>
+    <script src="liquid-glass.js"></script>
     </body>
 </html>
