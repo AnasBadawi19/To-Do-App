@@ -260,7 +260,8 @@ function createDayTask(list, text){
 
 function createDayCard(dayName, isToday){
   const card = document.createElement("div");
-  card.className = "day-card";
+  card.className = "day-card liquid-glass liquid-glass--hover";
+  card.dataset.liquidGlass = "";
   if (isToday) card.classList.add("today");
 
   const title = document.createElement("h3");

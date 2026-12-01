@@ -1,224 +1,371 @@
-#body{
-    background-image:url("images/img4.jpg");
-        background-size:cover;
+/* ==========================================================
+   To-Do App — Liquid Glass theme
+   Glass surfaces come from liquid-glass.css (+ liquid-glass.js
+   for refraction). This file adds the app's backdrop, layout,
+   type and controls. Children of glass panels paint no surface
+   of their own (no background / border) — spacing and type
+   weight separate them instead.
+   ========================================================== */
 
-    margin: 0;
+:root {
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+  --accent: #ffbf8a;          /* warm amber, keeps the old "chocolate" feel */
+  --accent-strong: #ff9f5a;
+  --break: #8ef0c0;           /* break mode */
+  --text: #f4f4f6;
+  --text-muted: rgba(244, 244, 246, 0.68);
+  --line: rgba(255, 255, 255, 0.22);
+  --line-focus: rgba(255, 255, 255, 0.7);
+  --photo-dim-top: rgba(10, 10, 14, 0.38);
+  --photo-dim-bottom: rgba(10, 10, 14, 0.62);
 }
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Backdrop: the photos are what the glass refracts ---------- */
+#body,
 #wbody {
-  min-height: 100vh; 
-  padding: 10px;
-  background-image: url("images/img5.jpg");
+  background-color: var(--glass-page-bg);
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
   background-attachment: fixed;
-  opacity: 1;
 }
-#wh1{
-    text-align:center;
-    font-family: 'League Spartan', sans-serif;
-  font-weight: 700;
-  text-transform: uppercase;
-  
-        color:chocolate;
-        text-shadow: 
-        0 0 10px chocolate,
-        0 0 20px chocolate,
-        0 0 40px chocolate;
-
+#body {
+  background-image:
+    linear-gradient(180deg, var(--photo-dim-top), var(--photo-dim-bottom)),
+    url("images/img4.jpg");
 }
-#wchecklist{
-    float:left;
-    width:48%;
-  
-}
-#wtable{
-    float:left;
-    width:48%;
-}
-#wp1, #wp2{
-    margin-top:0;
-    margin-bottom:10px;
-    color:chocolate;
-    font-weight: bold;
-font-family: 'Anton', sans-serif;
-}
-#task,#time{
-        color:chocolate;
-
-}
-#start-btn{
-    display:block;
-    text-align:center;
-    width:120px;
-    height:30px;
-    line-height:30px;
-    background-color:#FFFDD0;
-    color:navy;
-    text-decoration:none;
-    margin: 0 auto;
-    border-radius: 100px;
-    font-weight:700;
-}
-#start-btn:hover{
-    background-color:grey;
-}
-#header-1{
-  font-family: Futura, "Avenir Next", sans-serif;
-      color:navy;
-text-align:center;
-}
-#p1{
-        color:navy;
-        text-align:center;
-         font-family: Avenir, "Helvetica Neue",
-sans-serif;
-font-weight:700;
-margin-bottom:30%;
-
-}
-#task-btn{
-
-}
-.task-row{
-    display: flex;      
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 10px;
-
-}
-.time-picker select {
-  padding: 2px;
-  border-radius: 4px;
-}
-#wbody::after {
-  content: "";
-  display: table;
-  clear: both;
+#wbody {
+  padding: 32px 24px 64px;
+  background-image:
+    linear-gradient(180deg, var(--photo-dim-top), var(--photo-dim-bottom)),
+    url("images/img5.jpg");
 }
 
-/* ---------- Pomodoro Timer ---------- */
-#pomodoro{
-  max-width: 320px;
-  margin: 0 auto 25px auto;
-  padding: 15px;
-  text-align: center;
-  background-color: rgba(255, 253, 208, 0.85);
-  border: 3px solid chocolate;
-  border-radius: 12px;
-}
-#pomo-title{
-  margin: 0 0 5px 0;
-  color: chocolate;
-  font-family: 'Anton', sans-serif;
-}
-#pomo-mode{
-  margin: 0;
-  font-weight: bold;
-  text-transform: uppercase;
-  letter-spacing: 2px;
-  color: chocolate;
-}
-#pomo-display{
-  font-size: 3.5rem;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  color: chocolate;
-  margin: 5px 0 10px 0;
-}
-#pomo-controls{
+/* ---------- Landing page ---------- */
+#body {
   display: flex;
+  align-items: center;
   justify-content: center;
-  gap: 10px;
-  margin-bottom: 12px;
+  padding: 24px;
 }
-#pomo-controls button{
-  padding: 6px 18px;
-  border: none;
-  border-radius: 100px;
-  background-color: chocolate;
-  color: white;
+.hero {
+  width: min(560px, 100%);
+  padding: 48px 40px;
+  text-align: center;
+  border-radius: var(--glass-radius-lg);
+}
+#header-1 {
+  margin: 0 0 10px;
+  font-size: clamp(2rem, 5vw, 2.8rem);
   font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.35);
+}
+#p1 {
+  margin: 0 0 32px;
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+/* Primary CTA: colored glass — tint overridden, rim re-stated */
+#start-btn {
+  display: inline-block;
+  padding: 14px 44px;
+  border-radius: var(--glass-radius-full);
+  color: #fff;
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  background: linear-gradient(155deg, rgba(255, 159, 90, 0.6), rgba(214, 105, 40, 0.45));
+  border: 1px solid rgba(255, 170, 110, 0.55);
+  box-shadow:
+    0 12px 28px rgba(214, 105, 40, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+  transition: transform var(--glass-duration) var(--glass-ease),
+    filter var(--glass-duration) var(--glass-ease);
+}
+#start-btn:hover { transform: translateY(-2px); filter: brightness(1.12); }
+#start-btn:active { transform: translateY(0); }
+
+/* ---------- Workspace ---------- */
+#wh1 {
+  margin: 0 auto 28px;
+  text-align: center;
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.45);
+}
+
+#pomodoro,
+.columns,
+#weekly-planner {
+  max-width: 1100px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 20px;
+  align-items: start;
+  margin-bottom: 36px;
+}
+
+#wchecklist,
+#wtable {
+  padding: 22px 24px;
+  border-radius: var(--glass-radius-lg);
+}
+
+#wp1, #wp2, #wp3 {
+  margin: 0 0 16px;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+#wp3 {
+  text-align: center;
+  font-size: 1.5rem;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45);
+}
+
+/* ---------- Controls inside glass: no surfaces of their own ---------- */
+input[type="text"],
+input[type="number"],
+select {
+  font: inherit;
+  color: var(--text);
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  padding: 6px 2px;
+  outline: none;
+  transition: border-color var(--glass-duration) var(--glass-ease);
+}
+input::placeholder { color: var(--text-muted); }
+input[type="text"]:focus,
+input[type="number"]:focus,
+select:focus { border-bottom-color: var(--line-focus); }
+select { cursor: pointer; }
+select option { background: #1b1b20; color: var(--text); }
+
+input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  accent-color: var(--accent-strong);
   cursor: pointer;
 }
-#pomo-controls button:hover{
-  background-color: grey;
-}
-#pomo-settings{
-  display: flex;
-  justify-content: center;
-  gap: 15px;
-  color: chocolate;
-  font-weight: bold;
-}
-#pomo-settings input{
-  width: 55px;
-  padding: 2px;
-  border-radius: 4px;
-}
-/* Break mode look */
-#pomodoro.break-mode{
-  border-color: seagreen;
-}
-#pomodoro.break-mode #pomo-title,
-#pomodoro.break-mode #pomo-mode,
-#pomodoro.break-mode #pomo-display{
-  color: seagreen;
-}
 
-/* ---------- Weekly Planner ---------- */
-#weekly-planner{
-  clear: both;
-  padding-top: 30px;
+button {
+  font: inherit;
+  font-weight: 600;
+  color: var(--accent);
+  background: transparent;
+  border: none;
+  padding: 6px 4px;
+  cursor: pointer;
+  transition: color var(--glass-duration) var(--glass-ease),
+    opacity var(--glass-duration) var(--glass-ease);
 }
-#wp3{
-  text-align: center;
-  color: chocolate;
-  font-family: 'Anton', sans-serif;
-  margin-bottom: 15px;
+button:hover { color: #fff; }
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--line-focus);
+  outline-offset: 3px;
+  border-radius: 6px;
 }
-#week-grid{
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 10px;
+.remove-btn,
+#wtable td button {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  padding: 4px 6px;
 }
-.day-card{
-  background-color: rgba(255, 253, 208, 0.85);
-  border-radius: 10px;
-  padding: 10px;
-}
-.day-card.today{
-  border: 3px solid chocolate;
-}
-.day-card h3{
-  margin: 0 0 8px 0;
-  text-align: center;
-  color: chocolate;
-}
-.day-list{
-  list-style: none;
-  padding: 0;
-  margin: 0 0 8px 0;
-}
-.day-task{
+.remove-btn:hover,
+#wtable td button:hover { color: #ff8f8f; }
+
+/* ---------- Checklist ---------- */
+.task-row {
   display: flex;
   align-items: center;
-  gap: 6px;
-  margin-bottom: 6px;
+  gap: 10px;
+  margin-bottom: 10px;
 }
-.day-task span{
+.task-row input[type="text"] { flex: 1; min-width: 0; }
+#task-btn,
+#add-row-btn { margin-top: 6px; }
+
+/* ---------- Day schedule table ---------- */
+#wtable table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 6px;
+}
+#task, #time {
+  text-align: left;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  padding: 0 8px 4px 0;
+}
+#wtable td { padding: 0 10px 0 0; vertical-align: middle; }
+#wtable td input[type="text"] { width: 100%; }
+.time-picker {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+.time-picker select { padding: 4px 2px; }
+
+/* ---------- Pomodoro Timer ---------- */
+#pomodoro {
+  max-width: 360px;
+  margin-bottom: 28px;
+  padding: 24px 24px 20px;
+  text-align: center;
+  border-radius: 28px;
+}
+#pomo-title {
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+#pomo-mode {
+  margin: 6px 0 0;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-size: 0.8rem;
+  color: var(--accent);
+}
+#pomo-display {
+  font-size: 4.2rem;
+  font-weight: 200;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+  margin: 4px 0 12px;
+  text-shadow: 0 2px 20px rgba(0, 0, 0, 0.3);
+}
+#pomo-controls {
+  display: flex;
+  justify-content: center;
+  gap: 28px;
+  margin-bottom: 16px;
+}
+#pomo-controls button {
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+#pomo-reset { color: var(--text-muted); }
+#pomo-settings {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+#pomo-settings input {
+  width: 48px;
+  margin-left: 4px;
+  text-align: center;
+}
+/* Break mode */
+#pomodoro.break-mode #pomo-mode,
+#pomodoro.break-mode #pomo-toggle { color: var(--break); }
+#pomodoro.break-mode #pomo-display { color: var(--break); }
+
+/* ---------- Weekly Planner ---------- */
+#week-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+  gap: 14px;
+}
+.day-card {
+  padding: 16px 14px;
+  border-radius: 18px;
+  display: flex;
+  flex-direction: column;
+}
+/* Today: colored tint (rim, border and refraction left alone) */
+.day-card.today {
+  background: linear-gradient(160deg, rgba(255, 159, 90, 0.28), rgba(214, 105, 40, 0.14));
+}
+.day-card h3 {
+  margin: 0 0 10px;
+  text-align: center;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text);
+}
+.day-card.today h3 { color: var(--accent); }
+.day-card.today h3::after {
+  content: "Today";
+  display: block;
+  margin-top: 2px;
+  font-size: 0.65rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.day-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 8px;
+  flex: 1;
+}
+.day-task {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 0.92rem;
+}
+.day-task span {
   flex: 1;
   word-break: break-word;
 }
-.day-task span.done{
+.day-task span.done {
   text-decoration: line-through;
-  opacity: 0.6;
+  opacity: 0.5;
 }
-.day-input{
+.day-input {
   width: 100%;
-  box-sizing: border-box;
   margin-bottom: 6px;
+  font-size: 0.9rem;
 }
-.day-add-btn{
+.day-add-btn {
   width: 100%;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 520px) {
+  #wbody { padding: 24px 16px 48px; }
+  .hero { padding: 36px 22px; }
+  .columns { grid-template-columns: 1fr; }
 }

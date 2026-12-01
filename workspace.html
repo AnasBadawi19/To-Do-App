@@ -1,18 +1,18 @@
 <!DOCTYPE html>
-<html>
+<html lang="en" data-theme="dark">
     <head>
-        <title>
-            MY WORKPLACE
-        </title>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>MY WORKPLACE</title>
+        <link rel="stylesheet" href="liquid-glass.css">
         <link rel="stylesheet" href="style.css">
-            <link rel="icon" href="images/favicon.jpg">
-
+        <link rel="icon" href="images/favicon.jpg">
     </head>
 
-    <body id="wbody">
-     <h1 id="wh1"> Welcome To Your Workplace </h1>
+    <body id="wbody" class="liquid-glass-backdrop">
+     <h1 id="wh1">Welcome To Your Workplace</h1>
 
-     <div id="pomodoro">
+     <div id="pomodoro" class="liquid-glass" data-liquid-glass>
         <h2 id="pomo-title">Pomodoro Timer</h2>
         <p id="pomo-mode">Work</p>
         <div id="pomo-display">25:00</div>
@@ -26,30 +26,30 @@
         </div>
      </div>
 
-     <div id="wchecklist">
-                 <p id="wp1"> What Are Your Tasks For Today?</p>
+     <div class="columns">
+        <div id="wchecklist" class="liquid-glass" data-liquid-glass>
+            <p id="wp1">What Are Your Tasks For Today?</p>
+            <div class="task-row">
+                <input type="checkbox" id="task1"> <input type="text" class="task-input" placeholder="enter your task...">
+            </div>
+            <button id="task-btn">+ Add Task</button>
+        </div>
 
-    <input type="checkbox" id="task1"> <input type="text" class="task-input" placeholder="enter your task..."><br>
-     <button id="task-btn">+ Add Task</button>
-    </div>
-    
-    <div id="wtable">
-        <button id="add-row-btn">+ Add Row</button>
-     <p id="wp2">Divide Your Day According to Your Tasks</p>
-    <table>
-     <tr>
-        <th id="task">Task</th>
-        <th id="time">Time</th>
-     
-    </tr>
-    <tr>
-        <td><input type="text" placeholder="enter your task..."></td>
-        <td><input type="text" placeholder="enter time..."></td>
-    </tr>
-    
-    
-    </table>
-    </div>
+        <div id="wtable" class="liquid-glass" data-liquid-glass>
+            <p id="wp2">Divide Your Day According to Your Tasks</p>
+            <table>
+             <tr>
+                <th id="task">Task</th>
+                <th id="time">Time</th>
+             </tr>
+             <tr>
+                <td><input type="text" placeholder="enter your task..."></td>
+                <td><input type="text" placeholder="enter time..."></td>
+             </tr>
+            </table>
+            <button id="add-row-btn">+ Add Row</button>
+        </div>
+     </div>
 
     <div id="weekly-planner">
         <h2 id="wp3">Your Weekly Planner</h2>
@@ -57,6 +57,6 @@
     </div>
 
     <script src="script.js"></script>
-  
+    <script src="liquid-glass.js"></script>
     </body>
 </html>
