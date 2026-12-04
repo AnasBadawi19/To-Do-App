@@ -334,42 +334,17 @@
 
   /* ---------- Running ---------- */
 
-  // Plays by default, even when the system asks for reduced motion.
-  // Visitors can stop it with the button, and that choice is remembered.
-  const button = document.querySelector("#motion-btn");
-  const STORAGE_KEY = "wallpaper-paused";
   let time = 20;   // seconds of animation played; starts with some tasks done
-  let last = 0;
-  let frame = 0;
-  let playing = false;
-
-  function wasPaused() {
-    try { return localStorage.getItem(STORAGE_KEY) === "yes"; } catch (e) { return false; }
-  }
+  let last = performance.now();
 
   function tick(now) {
-    frame = requestAnimationFrame(tick);
+    requestAnimationFrame(tick);
     const elapsed = now - last;
     if (elapsed < FRAME_MS - 4) return;
     last = now;
     time += Math.min(elapsed, 100) / 1000; // no jump after a hidden tab
     draw(time);
   }
-
-  function setPlaying(on) {
-    playing = on;
-    button.textContent = on ? "Pause animation" : "Play animation";
-    cancelAnimationFrame(frame);
-    if (on) {
-      last = performance.now();
-      frame = requestAnimationFrame(tick);
-    }
-  }
-
-  button.addEventListener("click", function () {
-    setPlaying(!playing);
-    try { localStorage.setItem(STORAGE_KEY, playing ? "no" : "yes"); } catch (e) {}
-  });
 
   new ResizeObserver(function () {
     layout();
@@ -378,6 +353,5 @@
 
   layout();
   draw(time);
-  button.hidden = false;
-  setPlaying(!wasPaused());
+  requestAnimationFrame(tick);
 })();

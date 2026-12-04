@@ -62,16 +62,6 @@ body {
   height: 100%;
   pointer-events: none;
 }
-#motion-btn {
-  position: fixed;
-  right: 16px;
-  bottom: 16px;
-  padding: 8px 14px;
-  font-size: 0.85rem;
-  color: var(--text);
-  background: rgba(13, 24, 40, 0.6);
-}
-#motion-btn[hidden] { display: none; }
 #body {
   display: flex;
   align-items: center;
@@ -112,7 +102,6 @@ body {
   background: linear-gradient(155deg, rgba(255, 159, 90, 0.6), rgba(214, 105, 40, 0.45));
   border: 1px solid rgba(255, 170, 110, 0.55);
   box-shadow:
-    0 12px 28px rgba(214, 105, 40, 0.35),
     inset 0 1px 0 rgba(255, 255, 255, 0.45),
     inset 0 0 0 1px rgba(255, 255, 255, 0.12);
   transition: transform var(--glass-duration) var(--glass-ease),
