@@ -52,6 +52,25 @@ body {
 }
 
 /* ---------- Landing page ---------- */
+/* Animated wallpaper (wallpaper.js); covers the #body photo, which is the fallback */
+#wallpaper {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+#motion-btn {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  padding: 8px 14px;
+  font-size: 0.85rem;
+  color: var(--text);
+  background: rgba(13, 24, 40, 0.6);
+}
+#motion-btn[hidden] { display: none; }
 #body {
   display: flex;
   align-items: center;
