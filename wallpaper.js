@@ -25,7 +25,6 @@
     "Tidy the desk", "Review my goals", "Buy groceries", "Take a break"
   ];
 
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const font = getComputedStyle(document.body).fontFamily;
 
   let width = 0;
@@ -335,17 +334,17 @@
 
   /* ---------- Running ---------- */
 
-  // Follows the system's "reduce motion" setting until the visitor
-  // uses the button; after that their own choice is remembered.
+  // Plays by default, even when the system asks for reduced motion.
+  // Visitors can stop it with the button, and that choice is remembered.
   const button = document.querySelector("#motion-btn");
-  const STORAGE_KEY = "wallpaper-motion";
+  const STORAGE_KEY = "wallpaper-paused";
   let time = 20;   // seconds of animation played; starts with some tasks done
   let last = 0;
   let frame = 0;
   let playing = false;
 
-  function savedChoice() {
-    try { return localStorage.getItem(STORAGE_KEY); } catch (e) { return null; }
+  function wasPaused() {
+    try { return localStorage.getItem(STORAGE_KEY) === "yes"; } catch (e) { return false; }
   }
 
   function tick(now) {
@@ -367,16 +366,10 @@
     }
   }
 
-  function applyPreference() {
-    const choice = savedChoice();
-    setPlaying(choice ? choice === "on" : !reducedMotion.matches);
-  }
-
   button.addEventListener("click", function () {
     setPlaying(!playing);
-    try { localStorage.setItem(STORAGE_KEY, playing ? "on" : "off"); } catch (e) {}
+    try { localStorage.setItem(STORAGE_KEY, playing ? "no" : "yes"); } catch (e) {}
   });
-  reducedMotion.addEventListener("change", applyPreference);
 
   new ResizeObserver(function () {
     layout();
@@ -386,5 +379,5 @@
   layout();
   draw(time);
   button.hidden = false;
-  applyPreference();
+  setPlaying(!wasPaused());
 })();
