@@ -21,6 +21,7 @@ To do app/
 ├── index.html        # Welcome page
 ├── workspace.html     # Main to-do workspace
 ├── style.css          # Styling for both pages
+├── wallpaper.js       # Animated wallpaper on the welcome page
 ├── script.js          # Enter-to-next-box logic for task inputs
 └── images/
     ├── img.jpg
