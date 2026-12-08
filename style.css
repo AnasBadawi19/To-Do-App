@@ -49,7 +49,7 @@ body {
   background-color: #4b4140; /* the photo's average colour, shown until it loads */
   background-image:
     linear-gradient(180deg, var(--photo-dim-top), var(--photo-dim-bottom)),
-    url("images/img5.webp");
+    url("images/workspace-bg.webp");
 }
 
 /* ---------- Landing page ---------- */
